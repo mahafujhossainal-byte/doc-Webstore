@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOC Store</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+    margin: 0;
+    text-align: center;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1e293b;
+    padding: 10px 20px;
+}
+
+/* 🔥 MINECRAFT STYLE LOGO */
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #22c55e;
+    text-shadow:
+        2px 2px 0 #000,
+        4px 4px 0 #166534;
+    letter-spacing: 2px;
+}
+
+/* NAV LINKS */
+nav a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: #22c55e;
+}
+
+/* HEADER */
+.header {
+    padding: 40px;
+    background: linear-gradient(to bottom, #1e293b, #0f172a);
+}
+
+.header h1 {
+    font-size: 40px;
+    color: #22c55e;
+    text-shadow: 3px 3px #000;
+}
+
+/* SECTIONS */
+.section {
+    display: none;
+    padding: 20px;
+}
+
+.active {
+    display: block;
+}
+
+/* CARDS */
+.card {
+    background: #1e293b;
+    margin: 15px;
+    padding: 20px;
+    border-radius: 10px;
+    display: inline-block;
+    width: 250px;
+    box-shadow: 0 0 10px #000;
+}
+
+.price {
+    color: #22c55e;
+    font-size: 20px;
+    margin: 10px 0;
+}
+
+button {
+    background: #22c55e;
+    border: none;
+    padding: 10px 20px;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #16a34a;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">DOC STORE</div>
+
+    <div>
+        <a onclick="showSection('home')">Home</a>
+        <a onclick="showSection('ranks')">Ranks</a>
+        <a onclick="showSection('keys')">Keys</a>
+    </div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="section active">
+    <div class="header">
+        <h1>Welcome to DOC Minecraft Server</h1>
+        <p>Buy ranks and support the server 💎</p>
+    </div>
+</div>
+
+<!-- RANKS -->
+<div id="ranks" class="section">
+    <div class="card"><h2>Nova</h2><div class="price">₹50</div><button onclick="buy('Nova')">Buy</button></div>
+    <div class="card"><h2>Zenith</h2><div class="price">₹100</div><button onclick="buy('Zenith')">Buy</button></div>
+    <div class="card"><h2>Apex</h2><div class="price">₹160</div><button onclick="buy('Apex')">Buy</button></div>
+    <div class="card"><h2>Prime</h2><div class="price">₹240</div><button onclick="buy('Prime')">Buy</button></div>
+    <div class="card"><h2>Omega</h2><div class="price">₹350</div><button onclick="buy('Omega')">Buy</button></div>
+    <div class="card"><h2>Infinite</h2><div class="price">₹500</div><button onclick="buy('Infinite')">Buy</button></div>
+</div>
+
+<!-- KEYS -->
+<div id="keys" class="section">
+    <div class="card"><h2>Normal Key</h2><div class="price">₹12</div><button onclick="buy('Normal Key')">Buy</button></div>
+    <div class="card"><h2>Rare Key</h2><div class="price">₹30</div><button onclick="buy('Rare Key')">Buy</button></div>
+    <div class="card"><h2>Epic Key</h2><div class="price">₹60</div><button onclick="buy('Epic Key')">Buy</button></div>
+    <div class="card"><h2>Legendary Key</h2><div class="price">₹110</div><button onclick="buy('Legendary Key')">Buy</button></div>
+    <div class="card"><h2>Mythic Key</h2><div class="price">₹180</div><button onclick="buy('Mythic Key')">Buy</button></div>
+</div>
+
+<script>
+function showSection(section) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(section).classList.add('active');
+}
+
+function buy(item) {
+    alert("Buying: " + item + "\\nSend payment screenshot in Discord!");
+}
+</script>
+
+</body>
+</html>
